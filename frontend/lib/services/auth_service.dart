@@ -11,19 +11,27 @@ class AuthService {
 
   /// Sign up with email and password.
   Future<AuthResponse> signUp(String email, String password) async {
-    final res = await _client.auth.signUp(email: email, password: password);
-    await _persistToken(res.session);
-    return res;
+    try {
+      final res = await _client.auth.signUp(email: email, password: password);
+      await _persistToken(res.session);
+      return res;
+    } catch (e) {
+      rethrow;
+    }
   }
 
   /// Sign in with email and password.
   Future<AuthResponse> signIn(String email, String password) async {
-    final res = await _client.auth.signInWithPassword(
-      email: email,
-      password: password,
-    );
-    await _persistToken(res.session);
-    return res;
+    try {
+      final res = await _client.auth.signInWithPassword(
+        email: email,
+        password: password,
+      );
+      await _persistToken(res.session);
+      return res;
+    } catch (e) {
+      rethrow;
+    }
   }
 
   /// Sign out and clear stored token.

@@ -148,11 +148,11 @@ class _AddBlockRuleSheetState extends ConsumerState<AddBlockRuleSheet> {
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: ZenithColors.border),
       ),
-      child: ExpansionTile(
-        title: const Text('How this works', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
+      child: const ExpansionTile(
+        title: Text('How this works', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
         tilePadding: EdgeInsets.zero,
-        leading: const Icon(Icons.info_outline, color: ZenithColors.accent, size: 20),
-        children: const [
+        leading: Icon(Icons.info_outline, color: ZenithColors.accent, size: 20),
+        children: [
           Text(
             'Zenith uses the Accessibility Service to watch for the keyword you enter appearing in the current window title or UI elements. When detected, the block screen is shown.',
             style: TextStyle(fontSize: 12, color: ZenithColors.textMuted),

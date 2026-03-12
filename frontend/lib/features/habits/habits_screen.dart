@@ -4,6 +4,8 @@ import 'package:zenith/core/theme.dart';
 import 'package:zenith/features/habits/habits_provider.dart';
 import 'package:zenith/features/habits/habit_card.dart';
 import 'package:zenith/features/habits/add_habit_sheet.dart';
+import 'package:zenith/shared/widgets/shimmer_widgets.dart';
+import 'package:zenith/shared/widgets/zenith_illustrations.dart';
 
 class HabitsScreen extends ConsumerWidget {
   const HabitsScreen({super.key});
@@ -49,8 +51,8 @@ class HabitsScreen extends ConsumerWidget {
               },
             );
           },
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (err, _) => Center(child: Text('Error: $err')),
+          loading: () => const ShimmerList(itemHeight: 120),
+          error: (err, _) => Center(child: Text('Error: $err', style: const TextStyle(color: Colors.redAccent))),
         ),
       ),
       floatingActionButton: FloatingActionButton(
@@ -68,18 +70,23 @@ class HabitsScreen extends ConsumerWidget {
   }
 
   Widget _buildEmptyState(BuildContext context) {
-    return Center(
+    return const Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.auto_awesome, size: 64, color: ZenithColors.dim),
-          const SizedBox(height: 16),
-          const Text(
+          ZenithIllustration(type: IllustrationType.habits),
+          SizedBox(height: 24),
+          Text(
             'Build your first streak',
-            style: TextStyle(color: ZenithColors.textMuted, fontSize: 16),
+            style: TextStyle(color: ZenithColors.textMuted, fontSize: 18, fontWeight: FontWeight.bold),
           ),
-          const SizedBox(height: 8),
-          const Icon(Icons.arrow_upward, color: ZenithColors.accent),
+          SizedBox(height: 8),
+          Text(
+            'Small actions lead to big changes.',
+            style: TextStyle(color: ZenithColors.textMuted),
+          ),
+          SizedBox(height: 24),
+          Icon(Icons.arrow_upward, color: ZenithColors.accent),
         ],
       ),
     );

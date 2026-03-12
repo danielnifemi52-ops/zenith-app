@@ -141,9 +141,9 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
   Widget _buildTagBar() {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: ZenithColors.card,
-        border: const Border(top: BorderSide(color: ZenithColors.border)),
+        border: Border(top: BorderSide(color: ZenithColors.border)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

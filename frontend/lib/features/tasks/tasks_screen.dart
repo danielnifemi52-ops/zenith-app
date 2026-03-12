@@ -4,6 +4,8 @@ import 'package:zenith/core/theme.dart';
 import 'package:zenith/features/tasks/tasks_provider.dart';
 import 'package:zenith/features/tasks/task_tile.dart';
 import 'package:zenith/features/tasks/add_task_sheet.dart';
+import 'package:zenith/shared/widgets/shimmer_widgets.dart';
+import 'package:zenith/shared/widgets/zenith_illustrations.dart';
 
 class TasksScreen extends ConsumerWidget {
   const TasksScreen({super.key});
@@ -78,8 +80,8 @@ class TasksScreen extends ConsumerWidget {
               },
             );
           },
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (err, _) => Center(child: Text('Error: $err')),
+          loading: () => const ShimmerList(itemHeight: 70),
+          error: (err, _) => Center(child: Text('Error: $err', style: const TextStyle(color: Colors.redAccent))),
         ),
       ),
       floatingActionButton: FloatingActionButton(
@@ -97,20 +99,25 @@ class TasksScreen extends ConsumerWidget {
   }
 
   Widget _buildEmptyState() {
-    return Center(
+    return const Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.assignment_turned_in_outlined,
-              size: 64, color: ZenithColors.dim),
-          const SizedBox(height: 16),
-          const Text(
+          ZenithIllustration(type: IllustrationType.tasks),
+          SizedBox(height: 24),
+          Text(
             'Nothing on your plate today.',
+            style: TextStyle(color: ZenithColors.textMuted, fontSize: 16, fontWeight: FontWeight.bold),
+          ),
+          SizedBox(height: 8),
+          Text(
+            'Add a task to get started!',
             style: TextStyle(color: ZenithColors.textMuted),
           ),
-          const Text(
+          SizedBox(height: 24),
+          Text(
             'Add a task ↑',
-            style: TextStyle(color: ZenithColors.accent),
+            style: TextStyle(color: ZenithColors.accent, fontWeight: FontWeight.bold),
           ),
         ],
       ),

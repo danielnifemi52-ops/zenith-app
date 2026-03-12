@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:zenith/core/theme.dart';
 import 'package:zenith/features/focus/focus_provider.dart';
+import 'package:zenith/shared/widgets/zenith_illustrations.dart';
 
 // ─── Focus Mode Overlay ──────────────────────────────────────────────────────
 
@@ -48,7 +49,7 @@ class TimerPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
     final radius = size.width / 2;
-    final strokeWidth = 12.0;
+    const strokeWidth = 12.0;
 
     // Background track
     final trackPaint = Paint()
@@ -143,7 +144,6 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
     if (state.mode == FocusMode.shortBreak) totalSeconds = 5 * 60;
     if (state.mode == FocusMode.longBreak) totalSeconds = 15 * 60;
     final progress = 1.0 - (state.timeLeft / totalSeconds);
-
     final ringColor = state.mode == FocusMode.focus
         ? ZenithColors.accent
         : ZenithColors.cyan;
@@ -180,7 +180,9 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            const SizedBox(height: 20),
+            const SizedBox(height: 40),
+            const ZenithIllustration(type: IllustrationType.focus),
+            const SizedBox(height: 40),
             // Mode Selector
             Row(
               mainAxisAlignment: MainAxisAlignment.center,

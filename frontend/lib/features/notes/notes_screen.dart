@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:zenith/core/theme.dart';
 import 'package:zenith/features/notes/notes_provider.dart';
 import 'package:zenith/features/notes/note_card.dart';
+import 'package:zenith/shared/widgets/shimmer_widgets.dart';
+import 'package:zenith/shared/widgets/zenith_illustrations.dart';
 
 class NotesScreen extends ConsumerStatefulWidget {
   const NotesScreen({super.key});
@@ -51,8 +53,26 @@ class _NotesScreenState extends ConsumerState<NotesScreen> {
             },
           );
         },
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, _) => Center(child: Text('Error: $err')),
+        loading: () => ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            const ShimmerCard(height: 40, borderRadius: 20), // For tag filter
+            const SizedBox(height: 24),
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+                childAspectRatio: 0.85,
+              ),
+              itemCount: 6,
+              itemBuilder: (_, __) => const ShimmerCard(),
+            ),
+          ],
+        ),
+        error: (err, _) => Center(child: Text('Error: $err', style: const TextStyle(color: Colors.redAccent))),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => context.push('/notes/edit'),
@@ -105,20 +125,25 @@ class _NotesScreenState extends ConsumerState<NotesScreen> {
   }
 
   Widget _buildEmptyState(BuildContext context) {
-    return Center(
+    return const Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.lightbulb_outline, size: 64, color: ZenithColors.dim),
-          const SizedBox(height: 16),
-          const Text(
+          ZenithIllustration(type: IllustrationType.notes),
+          SizedBox(height: 24),
+          Text(
             'Your thoughts live here.',
-            style: TextStyle(color: ZenithColors.textMuted, fontSize: 16),
+            style: TextStyle(color: ZenithColors.textMuted, fontSize: 18, fontWeight: FontWeight.bold),
           ),
-          const SizedBox(height: 8),
-          const Text(
+          SizedBox(height: 8),
+          Text(
+            'Start capturing your ideas!',
+            style: TextStyle(color: ZenithColors.textMuted),
+          ),
+          SizedBox(height: 24),
+          Text(
             'Start capturing ↑',
-            style: TextStyle(color: ZenithColors.textMuted, fontSize: 14),
+            style: TextStyle(color: ZenithColors.accent, fontWeight: FontWeight.bold),
           ),
         ],
       ),

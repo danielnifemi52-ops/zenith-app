@@ -5,6 +5,8 @@ import 'package:zenith/core/theme.dart';
 import 'package:zenith/features/blocking/blocking_provider.dart';
 import 'package:zenith/features/blocking/blocking_service.dart';
 import 'package:zenith/features/blocking/add_block_rule_sheet.dart';
+import 'package:zenith/shared/widgets/shimmer_widgets.dart';
+import 'package:zenith/shared/widgets/zenith_illustrations.dart';
 
 class BlockingScreen extends ConsumerWidget {
   const BlockingScreen({super.key});
@@ -41,7 +43,13 @@ class BlockingScreen extends ConsumerWidget {
                     const Padding(
                       padding: EdgeInsets.symmetric(vertical: 40.0),
                       child: Center(
-                        child: Text('No blocking rules set yet.', style: TextStyle(color: ZenithColors.textMuted)),
+                        child: Column(
+                          children: [
+                            ZenithIllustration(type: IllustrationType.blocking, size: 100),
+                            SizedBox(height: 16),
+                            Text('No blocking rules set yet.', style: TextStyle(color: ZenithColors.textMuted)),
+                          ],
+                        ),
                       ),
                     ),
                 ],
@@ -49,8 +57,15 @@ class BlockingScreen extends ConsumerWidget {
             ),
           ],
         ),
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, _) => Center(child: Text('Error: $err')),
+        loading: () => ListView(
+          padding: const EdgeInsets.all(16),
+          children: const [
+            ShimmerCard(height: 100, borderRadius: 20), // Stats summary
+            SizedBox(height: 24),
+            ShimmerList(itemCount: 4, itemHeight: 80, padding: EdgeInsets.zero),
+          ],
+        ),
+        error: (err, _) => Center(child: Text('Error: $err', style: const TextStyle(color: Colors.redAccent))),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showAddRuleSheet(context),
@@ -221,7 +236,7 @@ class _RuleCard extends ConsumerWidget {
               onChanged: (val) {
                 ref.read(blockingProvider.notifier).updateRule(rule['id'].toString(), {'is_active': val});
               },
-              activeColor: ZenithColors.accent,
+              activeThumbColor: ZenithColors.accent,
             ),
           ],
         ),

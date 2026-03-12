@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:zenith/features/auth/welcome_screen.dart';
 import 'package:zenith/features/auth/signin_screen.dart';
 import 'package:zenith/features/auth/signup_screen.dart';
@@ -14,6 +15,7 @@ import 'package:zenith/features/blocking/block_rule_detail_screen.dart';
 import 'package:zenith/features/blocking/block_overlay_screen.dart';
 import 'package:zenith/features/blocking/blocking_provider.dart';
 import 'package:zenith/services/auth_service.dart';
+import 'package:zenith/services/offline_sync_service.dart';
 import 'package:zenith/core/theme.dart';
 import 'package:flutter/material.dart';
 import 'dart:io';
@@ -154,7 +156,48 @@ class _TabShell extends ConsumerWidget {
     }
 
     return Scaffold(
-      body: child,
+      body: Column(
+        children: [
+          StreamBuilder<bool>(
+            stream: OfflineSyncService.instance.syncStatusStream,
+            builder: (context, snapshot) {
+              final isSyncing = snapshot.data ?? false;
+              if (!isSyncing) return const SizedBox.shrink();
+              return Container(
+                width: double.infinity,
+                color: ZenithColors.accent,
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: const Text(
+                  'Syncing changes...',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
+                ),
+              );
+            },
+          ),
+          StreamBuilder<List<ConnectivityResult>>(
+            stream: Connectivity().onConnectivityChanged,
+            builder: (context, snapshot) {
+              final results = snapshot.data ?? [ConnectivityResult.wifi];
+              final isOffline = results.every((r) => r == ConnectivityResult.none);
+              
+              if (!isOffline) return const SizedBox.shrink();
+              
+              return Container(
+                width: double.infinity,
+                color: Colors.redAccent.withOpacity(0.9),
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: const Text(
+                  'You\'re offline. Some actions will be queued.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
+                ),
+              );
+            },
+          ),
+          Expanded(child: child),
+        ],
+      ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: getIndex(),
         onTap: (index) {

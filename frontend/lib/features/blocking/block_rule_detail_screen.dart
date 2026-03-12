@@ -102,7 +102,7 @@ class _BlockRuleDetailScreenState extends ConsumerState<BlockRuleDetailScreen> {
           Switch(
             value: _isActive,
             onChanged: (val) => setState(() => _isActive = val),
-            activeColor: ZenithColors.accent,
+            activeThumbColor: ZenithColors.accent,
           ),
         ],
       ),
